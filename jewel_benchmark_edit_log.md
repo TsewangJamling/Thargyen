@@ -444,3 +444,108 @@ Stated by Tenzin on 2026-12-10, about 16:45 IST. **Status: NOT applied; still pe
 - The effect on existing text, to be checked once the rules are agreed.
 
 ---
+
+## Terminology note (no file change): content types established so far
+
+Agreed with Tenzin on 2026-12-11. The list is open: new types and sub-divisions of the current ones may be added.
+
+| Tibetan | English term | Notes |
+|---|---|---|
+| ཚིགས་བཅད། | Verse | Metered, mostly 4-line stanzas |
+| ཚིགས་ལྷུག | Prose | Anything not metered |
+| ལུང་། | Scriptural citation | Verse or prose; reported speech counts as ལུང་ for now |
+| ཡིག་ཆུང་། | Interlinear note | Instruction about the adjacent line or passage |
+| ས་བཅད། | Outline heading | Marked `###` in the file |
+| གཞུང་གི་རྩ་ཚིག | Root text | Whether it is verse only in this document is undecided |
+| འགྲེལ་བཤད། | Explanation (author's own passage) | A segment type: the author's own words, not a citation and not root text. Analogies and examples belong here |
+| མཆོད་བརྗོད། | Opening homage | |
+| བསྔོ་བ། | Dedication | Includes the final colophon and the Sanskrit auspicious formula |
+
+Further decisions:
+- འགྲེལ་པ། (Commentary) describes a whole work, which may contain both root text and commentary. It is not used as a segment type.
+- ལེའུ་རྫོགས་མཚམས། (chapter closing) is not a separate type. It is a closing marker (ཕྲད།). When present it is a cue that a line break or shad is possible, never an automatic trigger. The line itself is labelled by what it is, normally འགྲེལ་བཤད།.
+- རྫོགས་ཚིག་ཕྲད། (sentence-final particle): see the pending shad rules above.
+
+---
+
+## Record (no file change): ས་བཅད། status report saved in the vault
+
+On 2026-12-11 Tenzin asked for the ས་བཅད། review to be kept in the vault. It is saved as `sabcad_status_report.md` in this folder. It reviews `jewel_benchmark_edit008.md` (read-only; the document was not changed). Tenzin will check the points in it and confirm.
+
+Scope set by Tenzin: the current concern is that segments, especially ས་བཅད།, ལུང་། and རྩ་བ། (root text), are properly separated by line breaks. The depth or level of each ས་བཅད། is not a concern for now.
+
+Points raised in the report, all awaiting Tenzin's confirmation:
+1. Line 150: heading `### སྟེ དེ་ལ་རིགས་ཀྱི་དབྱེ་བ་ནི་གཉིས་ཏེ།` starts with `སྟེ`, which belongs to `ཞེས་པ་` on line 148.
+2. Stacked headings at lines 1776/1778 and 3831/3833.
+3. Chapter-opening `༈` lines are headings in chapters 9, 11, 12, 14 and 17 but plain lines in chapters 13, 15, 16 and 19.
+4. 19 multi-sentence headings (9 longer than 100 characters).
+5. Missing headings for the 7 topics of the སྡོམ་ནི། verse in chapters 12 to 17, and long stretches without headings (chapter 17, lines 3202 to 3770).
+6. Open item: `### སྙིང་རྗེ་ལ་སྡོམ་ནི།` (line 1118) still to be checked against the main text.
+7. Line breaks: 502 lines begin with a citation-closing marker followed by more text on the same line (see the addendum in the report).
+
+---
+
+## Record (manual changes by Tenzin, not by Claude): corrections made directly in `jewel_benchmark_edit008.md`
+
+On 2026-12-11 Tenzin corrected `jewel_benchmark_edit008.md` by hand, in the file itself (no new output file). The file is now 964,066 bytes and 4,506 lines (it was 964,036 bytes and 4,499 lines as produced by Edit 008). Its SHA-256 no longer matches the Edit 008 checksum above. The differences were found by a line comparison against the Edit 008 output; every line not listed below is unchanged, apart from line numbers shifting.
+
+| Edit 008 line | Change |
+|---|---|
+| 148 | `ཞེས་པ་` became `ཞེས་པ་སྟེ། ` (with a trailing space) |
+| 150 | `### སྟེ དེ་ལ་རིགས་ཀྱི་དབྱེ་བ་ནི་གཉིས་ཏེ།` became `### དེ་ལ་རིགས་ཀྱི་དབྱེ་བ་ནི་གཉིས་ཏེ།` (the `སྟེ ` was removed) |
+| 1811 | The heading was split into `### …རྗེས་སོ། །`, `### དང་པོ་ལ་བཅུ་སྟེ། `, one text line (`གསོལ་བ་གདབ་པ་དང་། …`) and `### དངོས་གཞི་ནི།` |
+| 1819 | The heading was split into `### བྱང་ཆུབ་ཏུ་སེམས་བསྐྱེད་པའི་ཕན་ཡོན་གཉིས་ཏེ། …འོ། །` and `### དང་པོ་ལ་གཉིས་ཏེ།` |
+| 2107 | The heading was split into `### ༈ ཡན་ལག་རྒྱས་པར་བཤད་པ་ལ་དྲུག་ལས། །` and `### དང་པོ་སྦྱིན་པའི་ཕ་རོལ་ཏུ་ཕྱིན་པ་ལ།` |
+| 3845 | A blank line and `### དེ་ལ་ས་དང་པོའི་མིང་གི་ཁྱད་པར་ནི།` were added after the long heading |
+
+Net effect: +7 lines, 145 headings became 150. Checked afterwards: exactly two lines now end with a trailing space (lines 148 and 1812 of the current file). The new headings at current lines 1811/1812, 1814, 1822/1823 and 2111/2112 lack the blank line that every earlier heading had (before and/or after): 1811 and 1812 have none between them or after, 1812 and 1814 have none before, 1822 and 2111 have none after, 1823 and 2112 have none before. To revert, apply the reverse of the table to `jewel_benchmark_edit007.md` plus the Edit 008 insertion of `དུག་` (line 2195 there).
+
+Also on 2026-12-11: `sabcad_status_report.md` was refined using Tenzin's comments. It now records the corrections above, the headings that probably need separating (closing particle with ། །), the chapters whose first line and the final བསྔོ་བ། section have no heading, and the line-break separation counts. The depth or level of each ས་བཅད། is deferred.
+
+---
+
+## Record (manual changes by Tenzin, second round): further corrections in `jewel_benchmark_edit008.md`
+
+On 2026-12-11 (checked about 12:50 IST) Tenzin had corrected most of the headings listed in `sabcad_status_report.md`, again by hand in `jewel_benchmark_edit008.md` itself. These are aggregate figures from a re-check of the file; I did not keep the earlier copy, so there is no line-by-line difference table for this round.
+
+| Measure | Before this round | Now |
+|---|---|---|
+| Size | 964,066 bytes | 964,270 bytes |
+| Lines | 4,506 | 4,612 |
+| `###` headings | 150 | 173 |
+| Headings with a closing particle and `། །` followed by more text | 8 | 0 |
+| Run-on headings (single shad, no closing particle) | 6 | 1 (line 1584) |
+| Chapters whose first line is a heading | 5 of 21 | 6 of 21 (plain text still in chapters 1 to 8, 13, 15, 16, 18 to 21 and the colophon after the last `---`) |
+| Lines ending in a trailing space | 2 (148, 1812) | 37 |
+| Headings with no blank line before or after | 7 | 1 (line 710, no blank before) |
+
+Not yet done by Tenzin, as of this check: headings for the chapter-opening lines named above, the བསྔོ་བ། part (lines 4605 to 4611 after the last `---`), and the stretches of text before the first heading in chapters 13 (154 lines), 16 (117) and 20 (88). The trailing spaces should be swept in a later edit.
+
+---
+
+## Edit 009: latest edition (snapshot of Tenzin's hand corrections, no change by Claude)
+
+| Field | Value |
+|---|---|
+| Date / time | 2026-12-11, about 13:00 IST (UTC+05:30) |
+| Requested by | Tenzin ("update in obsidian and prepare the latest edition") |
+| Input | `jewel_benchmark_edit008.md` as saved by Tenzin at the time (964,271 bytes, 4,612 lines) |
+| Output | `jewel_benchmark_edit009.md` (964,271 bytes, 4,612 lines) |
+| Operation | Byte-for-byte copy. No character was added, deleted or changed by Claude |
+
+### Purpose
+`jewel_benchmark_edit008.md` had been corrected by hand in place (see the two manual-change records above), so it no longer matches the Edit 008 output. Edit 009 fixes that state as a separate file, so the latest edition has its own name and Tenzin can keep editing without changing it. Further work by Claude starts from `jewel_benchmark_edit009.md`.
+
+### State of this edition
+- 173 `###` headings; 0 headings with a closing particle and `། །` followed by more text; 1 run-on heading (line 1584); every heading has a blank line before and after.
+- 37 lines end in a trailing space (lines 148, 425, 429, 513, 517, 543, 551, 555, 559, 569, 710, 1162, 1314, 1320, 1324, 1330, 1334, 1340, 1342, 1416, 1543, 1547, 1551, 1555, 1584, 1880, 1884, 1896, 1977, 1983, 1987, 1991, 2001, 2016, 3216, 3224, 3233), not yet swept.
+- Still open: headings for the plain-text chapter openers (chapters 1 to 8, 13, 15, 16, 18 to 21), the བསྔོ་བ། part after the last `---`, and text before the first heading in chapters 13, 16 and 20.
+- `sabcad_status_report.md` was refreshed for this edition.
+
+### Checksum (SHA-256)
+- `jewel_benchmark_edit009.md`: `49de5aa49adcd76f15bd505f863f91244cda00b3d3ac3714aff65a0de258a60a`
+
+### Revert
+Use `jewel_benchmark_edit007.md` plus the manual changes recorded above, or the earlier numbered files. `jewel_benchmark_edit008.md` on disk is Tenzin's working copy and may differ from edit009 if he keeps editing it.
+
+---
