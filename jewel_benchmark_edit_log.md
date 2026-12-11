@@ -564,3 +564,61 @@ Use `jewel_benchmark_edit007.md` plus the manual changes recorded above, or the 
 - **Verification:** removing all whitespace from edit009 and edit010 gives identical character streams (PASS); 37 lines changed; line count +70·2 = +140 blank/new lines.
 - **Revert:** replace every `\n\n` that sits at one of the split points on the lines above by nothing (join the blocks), and strip the single trailing space of the intro blocks; or simply keep using `jewel_benchmark_edit009.md`.
 
+---
+
+## Manual changes by Tenzin in `jewel_benchmark_edit010.md` (after Edit 010)
+
+- **Date:** 2026-12-11 (IST). Not made by Claude; recorded from a comparison of Claude's Edit 010 output (4,830 lines, SHA-256 `e5c7884935755f32d0af0ebd951634f20b0fe8e2424bcd4dc9dce9eb8417c27e`) with the file as Tenzin had it when staged at mtime 1796996671710 (964,645 bytes, 4,911 lines, SHA-256 `5e1620b8404956b4455cfa96f3c2903992de5fe688630808e5d6a6ac7b798a75`).
+- **Figures:** 42 changed regions (26 with non-whitespace changes, 16 only line breaks/spaces); lines 4,830 → 4,911; lines starting with `«` 180 → 176; lines with a trailing space 137 → 165.
+- **Patterns:** (1) citations split into introduction / citation / closer blocks (the splits Claude had made once were completed, e.g. by separate `ཞེས་པ་དང་། ` and `དེ་ལྟར་ཡང་། ` blocks); (2) verse inside a citation written one verse line per line, each ending `། །`, with the `« »` removed; (3) a next-citation introduction joined to the preceding closer line (e.g. around line 3963); (4) `། །` added before a closing `»` (lines 882, 3620, 3900); (5) content-level corrections at about lines 2494–2498, 3647 and 3770–3772; (6) trailing space after a block-final single shad.
+- A line-by-line diff was not stored; the SHA-256 values above identify both states.
+
+---
+
+## Edit 011: metered verse in « » split into verse lines
+
+- **Date/time:** 2026-12-11 (IST), requested by Tenzin.
+- **Input:** `jewel_benchmark_edit010.md` as above (964,645 bytes, SHA-256 `5e1620b8404956b4455cfa96f3c2903992de5fe688630808e5d6a6ac7b798a75`). **Output:** `jewel_benchmark_edit011.md` (964,622 bytes, SHA-256 `e43b9f4aee0aaa7d21376f967a820660a65680c2d948fe82c95453eb19904235`). Input unchanged.
+- **Operation:** on 9 lines of edit010 (line numbers 802, 828, 882, 2923, 3279, 3470, 3492, 3685, 3720) the quote marks `«` and `»` were removed and the line was split at every shad group (`། །`, or a single shad after ག/ཀ/ཤ) into one verse line per line (lines 4,911 → 4,922). The blocks stay separated from their neighbours by the existing blank lines.
+- **Shad rule at each verse line end:** `། །`; a single shad after one space if the last syllable's base letter is ག, ཀ or ཤ (also with ི ུ ེ ོ). Applied to all new lines. All 9 lines already ended in a double or required single shad, so no shad was added or changed; line 802 lost a stray closing `»` (its opening `«` had already been removed by hand).
+- **Line numbers → new lines:** 802 → 3 lines (7, 6, 7 syllables); 828 → 2; 882 → 2; 2923 → 2; 3279 → 2; 3470 → 3; 3492 → 2; 3685 → 2; 3720 → 2.
+- **NOT changed:** line 3101 (verse line plus prose, left as it is per Tenzin); all other `« »` lines (prose citations); verse-like lines outside « ».
+- **Verification:** removing all whitespace and the characters `«` `»` from edit010 and edit011 gives identical streams (PASS).
+- **Possible missing double shad (reported, not changed):** edit011 lines 3396 (`བདག་དང་གཞན་དུ་མཉམ་པ་ནི།`) and 3554 (`ཇོ་བོའི་བྱང་ཆུབ་ལམ་སྒྲོན་དུ།`), first lines of verses that end in a single shad.
+- **Revert:** use `jewel_benchmark_edit010.md` (not modified by this edit).
+
+---
+
+## Edit 012: trailing space after single shad before a « » quotation
+
+- **Date/time:** 2026-12-11 (IST), requested by Tenzin (review comment "needs a space" on the group "before a « » quotation" of `single_shad_no_space.md`).
+- **Input:** `jewel_benchmark_edit011.md` as Tenzin had it at mtime 1796998128175 (964,628 bytes, SHA-256 `e1f1ad7edf7e800fb15ce94d8dcb5dfa0e1ba34ed6f30c6d5771524da04b88f2`). Note: edit011 had been hand-edited after Claude's Edit 011 (same byte size as before, 964,628; line numbers 6 lower than in the report file). **Output:** `jewel_benchmark_edit012.md` (964,636 bytes, SHA-256 `e78b3a9b3997f8197febe5defeb8ea0217b93298a04961144729cedfd3b00cd0`). Input unchanged.
+- **Operation:** one space (U+0020) appended at the end of 8 lines of edit011 (lines 1358, 1366, 1725, 3325, 3365, 3738, 4642, 4715): each ends in a single shad `།`, has no trailing space, and is followed (after a blank line) by a line starting with `«`. +8 bytes.
+- **Rule:** a block that ends in a single shad keeps one space after it.
+- **NOT changed:** the other 631 single-shad block ends of `single_shad_no_space.md` (introductions, verse/adjacent lines, other block ends), pending Tenzin's decision.
+- **Verification:** exactly 8 lines differ; removing the added space from them restores edit011 byte-exactly (PASS).
+- **Revert:** use `jewel_benchmark_edit011.md` (not modified).
+
+---
+
+## Edit 013: trailing space after single shad at introductions / bridges
+
+- **Date/time:** 2026-12-11 (IST), requested by Tenzin (review comment "needs a space" on the group "introduction before a citation / bridge" of `single_shad_no_space.md`).
+- **Input:** `jewel_benchmark_edit012.md` (964,636 bytes, SHA-256 `e78b3a9b3997f8197febe5defeb8ea0217b93298a04961144729cedfd3b00cd0`). **Output:** `jewel_benchmark_edit013.md` (965,153 bytes, SHA-256 `593ebe86d23d809564abe3b387322027dbe165eecbdc9376515ae7e3c91c68f9`). Input unchanged.
+- **Operation:** one space (U+0020) appended at the end of 517 lines (+517 bytes). Selection criteria, all required: the line is not a heading (`#`), not `**…**`, not `---`; it ends in a single shad `།` (not `། །`) with no trailing space; a non-blank line follows somewhere below; and its last words match one of `ལས།`, `ལས་ཀྱང་།`, `ཇི་སྐད་དུ།`, `ཞེས་པ་དང་།`, `ཅེས་པ་དང་།`, `དེ་ལྟར་ཡང་།`, `ཞལ་ནས་ཀྱང་།` (regex `(ལས|ལས་ཀྱང་|ཇི་སྐད་དུ|ཞེས་པ་དང་|ཅེས་པ་དང་|དེ་ལྟར་ཡང་|ཞལ་ནས་ཀྱང་)།$`). Line numbers in edit012: first 25, 29, 33, 37, 44; last 4872, 4884, 4891 (full list reproducible with the regex).
+- **Rule:** a block that ends in a single shad keeps one space after it.
+- **NOT changed:** the other single-shad block ends of `single_shad_no_space.md` ("other block end", "verse / adjacent line"), pending Tenzin's decision. The 8 lines before « » quotations had their space in Edit 012.
+- **Verification:** 517 lines differ and each differs only by one added trailing space (PASS; exact check by comparing line by line).
+- **Revert:** use `jewel_benchmark_edit012.md` (not modified).
+
+---
+
+## Edit 014: trailing space after single shad, group "other block end"
+
+- **Date/time:** 2026-12-11 (IST), requested by Tenzin (review comment on the group "other block end" of `single_shad_no_space.md`: all need a space, except those ending in `ག །` where it must first be checked whether it is a metered verse or a རྫོགས་ཚིག).
+- **Input:** `jewel_benchmark_edit013.md` (965,153 bytes, SHA-256 `593ebe86d23d809564abe3b387322027dbe165eecbdc9376515ae7e3c91c68f9`). **Output:** `jewel_benchmark_edit014.md` (965,205 bytes, SHA-256 `a6f5b0dbe16ec959c93b36b5ecec3d14732d790fac8abbfff197bca6e369acfc`). Input unchanged.
+- **Operation:** one space (U+0020) appended at the end of 52 lines (+52 bytes). Lines of edit013: 7, 63, 127, 141, 195, 372, 435, 495, 515, 602, 623, 741, 827, 854, 994, 1258, 1306, 1326, 1567, 1700, 2160, 2212, 2258, 2275, 2358, 2528, 2614, 2757, 2773, 2863, 3054, 3229, 3464, 3640, 3659, 3676, 3809, 3814, 3821, 3827, 3834, 3848, 3854, 3864, 4091, 4121, 4149, 4186, 4559, 4588, 4646, 4800. Selection: not heading/`**`/`---`; ends in a single shad `།` (not `། །`) with no trailing space; a non-blank block follows after a blank line (not directly adjacent); not an introduction by the regex of Edit 013; next block does not start with `«`; and the last syllable does NOT end in ག/ཀ/ཤ (also with ི ུ ེ ོ).
+- **NOT changed:** 18 lines ending in a ག/ཀ/ཤ-type syllable + ` །` (edit013 lines 304, 554, 803, 813, 917, 1023, 1499, 1893, 2217, 2738, 2794, 3570, 3812, 3819, 3867, 4168, 4882, 4900), left for Tenzin's decision (list in the side panel `g_endings_to_check.md`: metered verse or རྫོགས་ཚིག). The 41 adjacent verse lines `… ག །` need no space (Tenzin's rule), and are unchanged.
+- **Verification:** 52 lines differ, each only by one added trailing space (PASS).
+- **Revert:** use `jewel_benchmark_edit013.md` (not modified).
+
