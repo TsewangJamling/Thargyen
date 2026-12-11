@@ -549,3 +549,18 @@ Not yet done by Tenzin, as of this check: headings for the chapter-opening lines
 Use `jewel_benchmark_edit007.md` plus the manual changes recorded above, or the earlier numbered files. `jewel_benchmark_edit008.md` on disk is Tenzin's working copy and may differ from edit009 if he keeps editing it.
 
 ---
+
+---
+
+## Edit 010: citation split (intro / citation / closer)
+
+- **Date/time:** 2026-12-11 (IST), requested by Tenzin.
+- **Input:** `jewel_benchmark_edit009.md` (964,380 bytes, as hand-edited by Tenzin up to mtime 1796983596406). **Output:** `jewel_benchmark_edit010.md` (964,552 bytes, SHA-256 `e5c7884935755f32d0af0ebd951634f20b0fe8e2424bcd4dc9dce9eb8417c27e`). The input file is unchanged.
+- **Operation:** on 37 lines of edit009 (line numbers of edit009: 970, 974, 1028, 1036, 1118, 1133, 1211, 1317, 1414, 1484, 1498, 1502, 1554, 1633, 2368, 2372, 2426, 2431, 2470, 2483, 2581, 2638, 2642, 2800, 2894, 2898, 2977, 3046, 3292, 3393, 3424, 3532, 3567, 3702, 3706, 3948, 4082) a blank line (`\n\n`) was inserted at each split point, 70 insertions in total. No other character was added, removed or reordered, except trailing-space normalisation at the new line ends (below).
+- **Rule:** an introduction ending in `…ལས།` / `…ལས་ཀྱང་།` / `…ཞལ་ནས་ཀྱང་།` is followed by a citation, so: (1) split directly after the introduction; (2) split directly before the closer `ཞེས་གསུངས་སོ། །` / `ཅེས་གསུངས་སོ། །` when the closer lies in the same line. Result: intro block / citation block / block starting with the closer (the text after the closer stays in the same block as an འགྲེལ་བཤད། segment, per Tenzin's ruling). Where the line has no closer (or the cited text continues in the next lines), only split (1) was made.
+- **Sources of the split points:** 30 lines from the "clear" rows of `citation_split_proposals.md` (matched again by text against edit009, since line numbers had shifted); 7 further lines with the introduction `བྱང་ས་ལས།` (Tenzin's instruction: after `བྱང་ས་ལས།` a citation always follows): edit009 lines 2372, 2638, 2642, 2894, 2898, 3046, 3292 (lines 2372, 2638, 2894, 2898 got split (1) only).
+- **Trailing space rule (Tenzin):** a block that ends in a single shad keeps one space after it. Applied to every block created by this edit (the intro blocks end with `། `). Blocks ending in `། །` get no space.
+- **NOT changed / skipped:** edit009 line 508 (`…གདམས་ངག་ལ་རག་ལས།` is a verb, not an introduction, false match); line 4326 (`བྱང་ས་ལས།` inside a « » quotation line); 6 "clear" rows (originally ch. 2 l. 344, ch. 3 l. 385, 391, 406, ch. 13 l. 2658, ch. 14 l. 2847) which Tenzin had already split by hand; the 32 "check" cases and the unresolved cases (`unresolved_cases.md`). Existing lines elsewhere were not touched.
+- **Verification:** removing all whitespace from edit009 and edit010 gives identical character streams (PASS); 37 lines changed; line count +70·2 = +140 blank/new lines.
+- **Revert:** replace every `\n\n` that sits at one of the split points on the lines above by nothing (join the blocks), and strip the single trailing space of the intro blocks; or simply keep using `jewel_benchmark_edit009.md`.
+
